@@ -1,1 +1,109 @@
-/* Add styles here */
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&family=Playfair+Display:wght@700&display=swap');
+
+body {
+    margin: 0;
+    font-family: 'Noto Sans KR', sans-serif;
+    color: #f0f0f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    text-align: center;
+    background-color: #08070b; /* Even deeper space color */
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Static Grain/Noise Effect */
+body::after {
+    content: "";
+    position: fixed; /* Use fixed to cover the entire viewport */
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 500 500' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='1' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    opacity: 0.07; /* Very subtle grain */
+    z-index: 0;
+    pointer-events: none; /* Ensure it doesn't interfere with clicks */
+}
+
+.container {
+    max-width: 1200px;
+    padding: 2rem 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(10, 5, 20, 0.4);
+    backdrop-filter: blur(12px) saturate(150%);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 215, 0, 0.15);
+    z-index: 1;
+    position: relative;
+    width: 90%;
+    box-sizing: border-box;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: #ffd700;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+}
+
+.hero p {
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;
+}
+
+.hidden { display: none !important; }
+.question-input-group { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 1rem; margin-top: 1.5rem; width: 100%; }
+#user-question-input { font-family: 'Noto Sans KR', sans-serif; font-size: 1rem; padding: 0.8rem; width: 100%; max-width: 400px; border: 2px solid #ffd700; border-radius: 25px; background-color: rgba(44, 30, 56, 0.8); color: #f0f0f0; box-sizing: border-box; }
+#user-question-input::placeholder { color: #aaa; }
+.layout-selector { margin-bottom: 2rem; display: flex; justify-content: center; gap: 1rem; }
+.layout-btn { font-family: 'Playfair Display', serif; font-size: 1rem; background-color: transparent; border: 2px solid #ffd700; color: #ffd700; padding: 0.5rem 1rem; cursor: pointer; transition: all 0.3s; border-radius: 25px; }
+.layout-btn.active, .layout-btn:hover { background-color: #ffd700; color: #1a1423; box-shadow: 0 0 20px rgba(255, 215, 0, 0.6); }
+.card-container { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 2rem; perspective: 1000px; min-height: auto; transition: opacity 0.5s ease-in-out; }
+.card-wrapper { display: flex; flex-direction: column; align-items: center; }
+.card-label { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: #ffd700; margin-bottom: 0.5rem; height: 20px; }
+.card { width: 180px; height: 270px; position: relative; transform-style: preserve-3d; transition: transform 0.8s, box-shadow 0.3s; cursor: pointer; }
+.card.flipped { transform: rotateY(180deg); }
+.card-back, .card-front { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 12px; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.7); border: 2px solid rgba(255, 215, 0, 0.7); }
+.card-back { background-color: #1e122b; background-image: radial-gradient(circle, #ffd700 0%, #3c2a51 100%); display: flex; justify-content: center; align-items: center; font-size: 5rem; color: rgba(0,0,0,0.5); }
+.card-front { background-color: #e0d8f0; transform: rotateY(180deg); display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 1rem; color: #1a1423; }
+.card-front img { max-width: 80%; max-height: 70%; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+.card-front .card-name { font-family: 'Playfair Display', serif; font-size: 1.1rem; margin-top: 1rem; font-weight: 700; }
+.card:not(.flipped):hover { transform: translateY(-10px) scale(1.05); box-shadow: 0 20px 40px rgba(255, 215, 0, 0.4); }
+.controls { margin-top: 2rem; }
+.control-btn { font-family: 'Playfair Display', serif; font-size: 1.05rem; background: linear-gradient(45deg, #ffd700, #f7b733); border: none; color: #1a1423; padding: 0.8rem 1.5rem; cursor: pointer; transition: all 0.3s; border-radius: 30px; box-shadow: 0 5px 15px rgba(247, 183, 51, 0.3); white-space: nowrap; }
+.control-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(247, 183, 51, 0.5); }
+.modal { display: none; position: fixed; z-index: 100; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.85); backdrop-filter: blur(8px); animation: fadeIn 0.5s; }
+.modal-content { background: #1e122b; margin: 5% auto; padding: 1.5rem; border: 1px solid #ffd700; width: 90%; max-width: 550px; border-radius: 12px; text-align: center; position: relative; box-shadow: 0 0 40px rgba(255, 215, 0, 0.4); }
+.close-button { color: #aaa; position: absolute; top: 0.5rem; right: 1rem; font-size: 1.8rem; font-weight: bold; cursor: pointer; transition: color 0.3s; }
+.close-button:hover, .close-button:focus { color: #ffd700; }
+#modal-user-question { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: #f0f0f0; margin-bottom: 1rem; font-style: italic; opacity: 0.9; }
+#modal-card-image { max-width: 100px; border-radius: 8px; margin-bottom: 1rem; border: 1px solid #ffd700; }
+#modal-card-name { font-family: 'Playfair Display', serif; font-size: 2rem; color: #ffd700; margin-bottom: 0.5rem; text-shadow: 0 0 10px rgba(255, 215, 0, 0.5); }
+#modal-card-interpretation { font-size: 1rem; line-height: 1.6; margin-bottom: 1.5rem; }
+#share-btn { font-size: 1rem; padding: 0.6rem 1.2rem; }
+#share-btn i { margin-right: 0.5rem; }
+@keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+
+@media (min-width: 768px) {
+    .container { padding: 2rem; }
+    .hero h1 { font-size: 3.5rem; }
+    .hero p { font-size: 1.2rem; }
+    .question-input-group { flex-direction: row; }
+    #user-question-input { width: 60%; font-size: 1.1rem; }
+    .control-btn { font-size: 1.2rem; }
+    .card-container { flex-direction: row; min-height: 350px; gap: 2.5rem; }
+    .card { width: 200px; height: 300px; }
+    .card-label { font-size: 1.3rem; margin-bottom: 1rem; }
+    .modal-content { margin: 8% auto; padding: 2.5rem; }
+    #modal-card-name { font-size: 2.5rem; }
+    #modal-card-interpretation { font-size: 1.1rem; }
+}

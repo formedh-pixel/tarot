@@ -1,14 +1,55 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hello World</title>
-  <link href='/style.css' rel='stylesheet'>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>인터랙티브 타로 리딩</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-  <h1>Hello, world!</h1>
-  <button onclick="console.log('hello');">Press me</button>
-  <script defer type="text/javascript" src="/main.js"></script>
+    <div class="container">
+        <header class="hero">
+            <h1>별의 속삭임: 당신의 타로</h1>
+            <p>마음 속 질문을 떠올리고, 우주의 답을 들어보세요.</p>
+            <p>예아뜨 전용 타로카드 점</p>
+        </header>
+
+        <main>
+            <section id="question-section">
+                <div class="question-input-group">
+                    <input type="text" id="user-question-input" placeholder="여기에 질문을 입력하세요...">
+                    <button id="ask-btn" class="control-btn">카드 선택</button>
+                </div>
+            </section>
+
+            <section id="reading-section" class="hidden">
+                <div class="layout-selector">
+                    <button id="one-card-btn" class="layout-btn">1 카드 스프레드</button>
+                    <button id="three-card-btn" class="layout-btn active">3 카드 스프레드</button>
+                </div>
+                <div class="card-container">
+                    <!-- JavaScript will generate cards here -->
+                </div>
+                <div class="controls">
+                    <button id="reset-btn" class="control-btn hidden">다시 질문하기</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Interpretation Modal -->
+    <div id="interpretation-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <p id="modal-user-question"></p>
+            <img id="modal-card-image" src="" alt="Tarot Card Image">
+            <h2 id="modal-card-name"></h2>
+            <p id="modal-card-interpretation"></p>
+            <button id="share-btn" class="control-btn"><i class="fas fa-share-alt"></i> 결과 공유하기</button>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
 </body>
 </html>
